@@ -1,0 +1,136 @@
+Step 1: Create a Table
+CREATE TABLE IF NOT EXISTS students(
+  id SERIAL PRIMARY KEY,
+  name TEXT,
+  email TEXT,
+  age INTEGER,
+  course TEXT,
+  created_at TIMESTAMP
+);
+Output:Success.
+
+Step 2: Insert Data (5–10 Records Required)
+INSERT INTO students(name,email,age,course,created_at)
+VALUES('Ravi Kumar', 'ravi@gmail.com',21,'Computer Science',NOW()),
+('Kuppinedi Bhavani','bhavanikuppinedi@gmail.com',22,'Commerce',NOW()),
+('Gunturi Priyadarshini','priya@gmail.com',24,'Data Analyst',NOW()),
+('Allu Hruthika','hruthikaallu@gmail.com',19,'MBBS',NOW()),
+('Arjun','arjun@gmail.com',22,'Business Management',NOW());
+Output:Success. No rows returned
+
+Step 3: Read Data
+3.1.Fetch all students:
+  SELECT*FROM students;
+  Output:| id | name                  | email                      | age | course                  | created_at                 |
+| -- | --------------------- | -------------------------- | --- | ----------------------- | -------------------------- |
+| 2  | Kuppinedi Bhavani     | bhavanikuppinedi@gmail.com | 22  | Commerce                | 2026-01-22 08:45:17.82963  |
+| 3  | Gunturi Priyadarshini | priya@gmail.com            | 24  | Data Analyst            | 2026-01-22 08:45:17.82963  |
+| 4  | Allu Hruthika         | hruthikaallu@gmail.com     | 19  | MBBS                    | 2026-01-22 08:45:17.82963  |
+| 5  | Arjun                 | arjun@gmail.com            | 22  | Business Management     | 2026-01-22 08:45:17.82963  |
+| 1  | Ravi Kumar            | ravi@gmail.com             | 23  | Artificial Intelligence | 2026-01-22 08:45:17.82963  |
+| 6  | Ravi Kumar            | ravi@gmail.com             | 21  | Computer Science        | 2026-01-22 09:08:37.151262 |
+| 7  | Kuppinedi Bhavani     | bhavanikuppinedi@gmail.com | 22  | Commerce                | 2026-01-22 09:08:37.151262 |
+| 8  | Gunturi Priyadarshini | priya@gmail.com            | 24  | Data Analyst            | 2026-01-22 09:08:37.151262 |
+| 9  | Allu Hruthika         | hruthikaallu@gmail.com     | 19  | MBBS                    | 2026-01-22 09:08:37.151262 |
+| 10 | Arjun                 | arjun@gmail.com            | 22  | Business Management     | 2026-01-22 09:08:37.151262 |
+
+
+3.2.Fetch students older than 20:
+  SELECT*FROM students WHERE age>20;
+  Output:
+  | id | name                  | email                      | age | course                  | created_at                 |
+| -- | --------------------- | -------------------------- | --- | ----------------------- | -------------------------- |
+| 2  | Kuppinedi Bhavani     | bhavanikuppinedi@gmail.com | 22  | Commerce                | 2026-01-22 08:45:17.82963  |
+| 3  | Gunturi Priyadarshini | priya@gmail.com            | 24  | Data Analyst            | 2026-01-22 08:45:17.82963  |
+| 5  | Arjun                 | arjun@gmail.com            | 22  | Business Management     | 2026-01-22 08:45:17.82963  |
+| 1  | Ravi Kumar            | ravi@gmail.com             | 23  | Artificial Intelligence | 2026-01-22 08:45:17.82963  |
+| 6  | Ravi Kumar            | ravi@gmail.com             | 21  | Computer Science        | 2026-01-22 09:08:37.151262 |
+| 7  | Kuppinedi Bhavani     | bhavanikuppinedi@gmail.com | 22  | Commerce                | 2026-01-22 09:08:37.151262 |
+| 8  | Gunturi Priyadarshini | priya@gmail.com            | 24  | Data Analyst            | 2026-01-22 09:08:37.151262 |
+| 10 | Arjun                 | arjun@gmail.com            | 22  | Business Management     | 2026-01-22 09:08:37.151262 |
+
+
+3.3.Fetch only name and email columns:
+   SELECT name, email FROM students;
+   Output:
+   | name                  | email                      |
+| --------------------- | -------------------------- |
+| Kuppinedi Bhavani     | bhavanikuppinedi@gmail.com |
+| Gunturi Priyadarshini | priya@gmail.com            |
+| Allu Hruthika         | hruthikaallu@gmail.com     |
+| Arjun                 | arjun@gmail.com            |
+| Ravi Kumar            | ravi@gmail.com             |
+| Ravi Kumar            | ravi@gmail.com             |
+| Kuppinedi Bhavani     | bhavanikuppinedi@gmail.com |
+| Gunturi Priyadarshini | priya@gmail.com            |
+| Allu Hruthika         | hruthikaallu@gmail.com     |
+| Arjun                 | arjun@gmail.com            |
+
+
+3.4.Fetch students enrolled in a specific course:
+  SELECT *FROM students WHERE course='Computer Science';
+   Output:
+     | id | name       | email          | age | course           | created_at                 |
+| -- | ---------- | -------------- | --- | ---------------- | -------------------------- |
+| 6  | Ravi Kumar | ravi@gmail.com | 21  | Computer Science | 2026-01-22 09:08:37.151262 |
+
+Step 4: Update Data
+4.1.Update the age of one student:
+    UPDATE students
+    SET age=23
+    WHERE name='Ravi Kumar';
+    Output:Success. No rows returned
+
+    SELECT*FROM students
+    WHERE name='Ravi Kumar';
+    Output:
+    | id | name       | email          | age | course                  | created_at                 |
+| -- | ---------- | -------------- | --- | ----------------------- | -------------------------- |
+| 1  | Ravi Kumar | ravi@gmail.com | 23  | Artificial Intelligence | 2026-01-22 08:45:17.82963  |
+| 6  | Ravi Kumar | ravi@gmail.com | 23  | Computer Science        | 2026-01-22 09:08:37.151262 |
+
+4.2.Update the course for all students enrolled in one course
+   UPDATE students
+    SET course='Artificial Intelligence'
+    WHERE course='Computer Science';
+    Output:Success. No rows returned
+
+    SELECT name,course FROM students;
+    Output:
+    | name                  | course                  |
+| --------------------- | ----------------------- |
+| Kuppinedi Bhavani     | Commerce                |
+| Gunturi Priyadarshini | Data Analyst            |
+| Allu Hruthika         | MBBS                    |
+| Arjun                 | Business Management     |
+| Kuppinedi Bhavani     | Commerce                |
+| Gunturi Priyadarshini | Data Analyst            |
+| Allu Hruthika         | MBBS                    |
+| Arjun                 | Business Management     |
+| Ravi Kumar            | Artificial Intelligence |
+| Ravi Kumar            | Artificial Intelligence |
+
+
+Step 5: Delete Data
+5.1.Delete one student using id:
+  DELETE FROM students
+  WHERE id=1;
+  Output:Success. No rows returned
+
+5.2.Delete all students below a certain age:
+   DELETE FROM students
+   WHERE age<20;
+   Output:Success. No rows returned
+
+**Final Check:
+SELECT*FROM students;
+Output:
+| id | name                  | email                      | age | course                  | created_at                 |
+| -- | --------------------- | -------------------------- | --- | ----------------------- | -------------------------- |
+| 2  | Kuppinedi Bhavani     | bhavanikuppinedi@gmail.com | 22  | Commerce                | 2026-01-22 08:45:17.82963  |
+| 3  | Gunturi Priyadarshini | priya@gmail.com            | 24  | Data Analyst            | 2026-01-22 08:45:17.82963  |
+| 5  | Arjun                 | arjun@gmail.com            | 22  | Business Management     | 2026-01-22 08:45:17.82963  |
+| 7  | Kuppinedi Bhavani     | bhavanikuppinedi@gmail.com | 22  | Commerce                | 2026-01-22 09:08:37.151262 |
+| 8  | Gunturi Priyadarshini | priya@gmail.com            | 24  | Data Analyst            | 2026-01-22 09:08:37.151262 |
+| 10 | Arjun                 | arjun@gmail.com            | 22  | Business Management     | 2026-01-22 09:08:37.151262 |
+| 6  | Ravi Kumar            | ravi@gmail.com             | 23  | Artificial Intelligence | 2026-01-22 09:08:37.151262 |
