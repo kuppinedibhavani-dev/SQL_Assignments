@@ -1,0 +1,167 @@
+Step 1: Create Tables with Relationships
+Create the following two tables:
+ Table 1: users
+ A.  CREATE TABLE users(
+     id SERIAL PRIMARY KEY,
+     name TEXT NOT NULL,
+     email TEXT UNIQUE NOT NULL,
+     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+    Output:
+    Success. No rows returned
+Table 2: orders
+A.  CREATE TABLE orders(
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    amount INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_user
+    FOREIGN KEY (user_id)
+    REFERENCES users(id)
+   );
+   Output:
+   Success. No rows returned
+
+
+Step 2: Insert Data
+2.1.Insert at least 5 users
+A.  INSERT INTO users(name,email)
+    VALUES 
+    ('Bhavani','bhavani@gmail.com'),
+    ('Venkatesh','venki@gmail.com'),
+    ('Eshwar','eshwar@gmail.com'),
+    ('Priya','priya@gmail.com'),
+    ('smiley','smiley@gmail.com');
+    Output:
+      Success. No rows returned
+2.2.Insert at least 8–10 orders
+A.   INSERT INTO orders(user_id,amount,status)
+         VALUES
+         (1,1500,'Placed'),
+         (1,2500,'Shipped'),
+         (1,1800,'Delivered'),
+         (2,3000,'Placed'),
+         (2,1200,'Cancelled'),
+         (3,2200,'Delivered'),
+         (4,1700,'Placed'),
+         (4,2600,'Shipped'),
+         (5,900,'Placed');
+         Output:
+         Success. No rows returned
+
+Step 3: Read Data (Relational Reads)
+3.1.Fetch all users
+A.SELECT*FROM users;
+  Output:
+  | id | name      | email             | created_at                 |
+  | -- | --------- | ----------------- | -------------------------- |
+  | 1  | Bhavani   | bhavani@gmail.com | 2026-01-23 07:45:35.463864 |
+  | 2  | Venkatesh | venki@gmail.com   | 2026-01-23 07:45:35.463864 |
+  | 3  | Eshwar    | eshwar@gmail.com  | 2026-01-23 07:45:35.463864 |
+  | 4  | Priya     | priya@gmail.com   | 2026-01-23 07:45:35.463864 |
+  | 5  | smiley    | smiley@gmail.com  | 2026-01-23 07:45:35.463864 |
+
+3.2.Fetch all orders
+A.  SELECT*FROM orders;
+    Output:
+    | id | user_id | amount | status    | created_at                 |
+    | -- | ------- | ------ | --------- | -------------------------- |
+    | 1  | 1       | 1500   | Placed    | 2026-01-23 07:49:01.686018 |
+    | 2  | 1       | 2500   | Shipped   | 2026-01-23 07:49:01.686018 |
+    | 3  | 1       | 1800   | Delivered | 2026-01-23 07:49:01.686018 |
+    | 4  | 2       | 3000   | Placed    | 2026-01-23 07:49:01.686018 |
+    | 5  | 2       | 1200   | Cancelled | 2026-01-23 07:49:01.686018 |
+    | 6  | 3       | 2200   | Delivered | 2026-01-23 07:49:01.686018 |
+    | 7  | 4       | 1700   | Placed    | 2026-01-23 07:49:01.686018 |
+    | 8  | 4       | 2600   | Shipped   | 2026-01-23 07:49:01.686018 |
+    | 9  | 5       | 900    | Placed    | 2026-01-23 07:49:01.686018 |
+
+3.3.Fetch all orders for a specific user
+A.  SELECT*FROM orders
+    WHERE user_id=1;
+    Output:
+    | id | user_id | amount | status    | created_at                 |
+    | -- | ------- | ------ | --------- | -------------------------- |
+    | 1  | 1       | 1500   | Placed    | 2026-01-23 07:49:01.686018 |
+    | 2  | 1       | 2500   | Shipped   | 2026-01-23 07:49:01.686018 |
+    | 3  | 1       | 1800   | Delivered | 2026-01-23 07:49:01.686018 |
+
+3.4.Fetch users who have more than one order
+A.  SELECT u.id,u.name,COUNT(o.id)AS order_count
+    FROM users u
+    JOIN orders o ON u.id=o.user_id
+    GROUP BY u.id,u.name
+    HAVING COUNT(o.id)>1;
+    Output:
+    | id | name      | order_count |
+    | -- | --------- | ----------- |
+    | 4  | Priya     | 2           |
+    | 2  | Venkatesh | 2           |
+    | 1  | Bhavani   | 3           |
+
+3.5.Fetch total order amount per user
+A.  SELECT u.id,u.name,SUM(o.amount)AS total_amount
+    FROM users u
+    JOIN orders o ON u.id=o.user_id
+    GROUP BY u.id,u.name;
+    Output:
+    | id | name      | total_amount |
+    | -- | --------- | ------------ |
+    | 4  | Priya     | 4300         |
+    | 2  | Venkatesh | 4200         |
+    | 3  | Eshwar    | 2200         |
+    | 5  | smiley    | 900          |
+    | 1  | Bhavani   | 5800         |
+
+
+Step 4: Update Data
+4.1.Update the email of one user
+A. UPDATE users 
+   SET email='venkiss@gmail.com'
+   WHERE id=2O;
+   Output:
+   Success. No rows returned
+
+4.2.Update the status of all orders for a specific user
+A.  UPDATE orders
+    SET status='Cancelled'
+    WHERE user_id=2;
+    Output:
+    Success. No rows returned
+
+4.3.Update order amount for a single order
+A.  UPDATE orders
+    SET amount=2000
+    WHERE user_id=5;
+    Output:
+    Success. No rows returned
+
+
+Step 5: Delete Data
+5.1.Delete one order using order id
+A.  DELETE FROM orders
+    WHERE id=9;
+    Output:
+    Success. No rows returned
+
+5.2.Delete all orders of a specific user
+A.  DELETE FROM orders
+    WHERE id=4;
+    Output:
+    Success. No rows returned
+
+5.3.Attempt deleting a user with existing orders and observe the behavior
+A.  DELETE FROM users
+     WHERE id=1;
+     Output:
+     Error: Failed to run sql query: ERROR: 23503: update or delete on table "users" violates foreign key constraint "fk_user" on table "orders" DETAIL: Key (id)=(1) is still referenced from table "orders".
+
+
+Step 6: Conceptual Question (Short Answer)
+Answer briefly in comments:
+
+-- Why should orders not be stored inside the users table?
+--Orders should not be stored inside users table
+--because one user can have multiple orders.
+--This avoids data duplication and maintains normalization.
